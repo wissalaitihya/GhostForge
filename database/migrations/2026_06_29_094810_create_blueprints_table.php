@@ -1,28 +1,26 @@
 <?php
 
-namespace App\AI\Tools;
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
-use App\Models\Blueprint;
-
-class GetCampaignRulesTool
+return new class extends Migration
 {
-    public function getCampaignRules(int $blueprintId): array
+    public function up(): void
     {
-        // Find the blueprint in the DB
-        $blueprint = Blueprint::find($blueprintId);
-
-        // If not found return a clear message
-        if (!$blueprint) {
-            return ['error' => "Blueprint {$blueprintId} not found"];
-        }
-
-        // Return only the style rules
-        return [
-            'name'           => $blueprint->name,
-            'tone'           => $blueprint->tone,
-            'max_hashtags'   => $blueprint->max_hashtags,
-            'max_characters' => $blueprint->max_characters,
-            'regle_supp'     => $blueprint->regle_supp ?? 'No extra rules',
-        ];
+        Schema::create('blueprints', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->string('nom', 100);
+            $table->string('ton', 255);
+            $table->integer('max_hashtags');
+            $table->integer('max_caracteres');
+            $table->timestamps();
+        });
     }
-}
+
+    public function down(): void
+    {
+        Schema::dropIfExists('blueprints');
+    }
+};
