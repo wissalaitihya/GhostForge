@@ -3,6 +3,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Blueprint;
+use App\Http\Resources\BlueprintResource;
+use App\Http\Requests\StoreBlueprintRequest;
 use Illuminate\Auth\Events\Validated;
 
 class BlueprintController extends Controller
@@ -20,7 +22,7 @@ class BlueprintController extends Controller
 
     public function store(StoreBlueprintRequest $request)
     {
-        $blueprints = auth()->user()->blueprint()->create($request->Validated());
+        $blueprints = auth()->user()->blueprints()->create($request->Validated());
         return (new BlueprintResource($blueprints))
             ->response()
             ->setStatusCode(201);
